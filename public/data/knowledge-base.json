@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0",
+  "description": "База знаний сигналов животных. Источники: открытые зоопсихологические материалы (см. README). Веса интерпретаций — стартовые, система адаптирует их по обратной связи пользователя.",
+  "animals": [
+    {
+      "id": "dog",
+      "name": "Собака",
+      "emoji": "🐕",
+      "interpretations": {
+        "joy":            { "label": "Радость, дружелюбие", "base": 0.5 },
+        "play":           { "label": "Приглашение к игре", "base": 0.5 },
+        "fear":           { "label": "Страх, неуверенность", "base": 0.5 },
+        "anxiety":        { "label": "Тревога, стресс", "base": 0.5 },
+        "aggression":     { "label": "Агрессия, защита ресурса", "base": 0.5 },
+        "submission":     { "label": "Подчинение, мирный настрой", "base": 0.5 },
+        "affection":      { "label": "Привязанность, доверие", "base": 0.5 },
+        "alertness":      { "label": "Настороженность, внимание", "base": 0.5 },
+        "discomfort":     { "label": "Физический дискомфорт", "base": 0.5 },
+        "attention_seek": { "label": "Просит внимания", "base": 0.5 }
+      },
+      "features": [
+        { "id": "tail_wagging",    "label": "Виляет хвостом",                 "synonyms": ["хвост", "виляет", "виляет хвостом"] },
+        { "id": "tail_tucked",     "label": "Хвост поджат",                   "synonyms": ["поджат", "хвост между ног"] },
+        { "id": "tail_stiff_high", "label": "Хвост поднят и напряжён",        "synonyms": ["хвост торчит", "напряжённый хвост"] },
+        { "id": "ears_forward",    "label": "Уши направлены вперёд",          "synonyms": ["уши вперёд"] },
+        { "id": "ears_back",       "label": "Уши прижаты назад",              "synonyms": ["уши назад", "прижатые уши"] },
+        { "id": "body_relaxed",    "label": "Расслабленное тело",             "synonyms": ["расслаблен", "вялый"] },
+        { "id": "body_stiff",      "label": "Напряжённое, застывшее тело",    "synonyms": ["напряжён", "застыл", "каменное тело"] },
+        { "id": "mouth_panting",   "label": "Открыта пасть, тяжело дышит",    "synonyms": ["пантинг", "пасть открыта", "тяжело дышит"] },
+        { "id": "showing_belly",   "label": "Показывает живот",               "synonyms": ["живот", "на спине"] },
+        { "id": "play_bow",        "label": "«Поклон» — перед лапами низко",  "synonyms": ["поклон", "игровой поклон"] },
+        { "id": "growling",        "label": "Рычит, оскаливается",            "synonyms": ["рычит", "оскал", "ворчит"] },
+        { "id": "avoiding_eye",    "label": "Избегает зрительного контакта",  "synonyms": ["отводит взгляд", "не смотрит"] },
+        { "id": "licking",         "label": "Облизывается, часто вылизывает", "synonyms": ["облизывается", "лизать"] },
+        { "id": "whining",         "label": "Скулим, воет",                   "synonyms": ["скулит", "воет", "ныть"] },
+        { "id": "jumping",         "label": "Прыгает, бегает вокруг",         "synonyms": ["прыгает", "носится", "бегает"] }
+      ],
+      "signals": [
+        { "id": "dog_happy_tail",   "features": ["tail_wagging", "body_relaxed"],              "interpretations": { "joy": 0.9, "affection": 0.4, "play": 0.3 },           "note": "Расслабленная собака с виляющим хвостом, как правило, довольна общением." },
+        { "id": "dog_stress_wag",   "features": ["tail_wagging", "mouth_panting"],             "interpretations": { "anxiety": 0.6, "discomfort": 0.4, "joy": 0.2 },       "note": "Виляние на напряжённом, тяжело дышащем теле часто означает волнение, а не радость." },
+        { "id": "dog_play_bow",     "features": ["play_bow"],                                  "interpretations": { "play": 0.95, "joy": 0.5 },                            "note": "Игровой поклон — классическое приглашение к игре." },
+        { "id": "dog_fearful",      "features": ["tail_tucked", "ears_back"],                  "interpretations": { "fear": 0.85, "submission": 0.5, "anxiety": 0.4 },     "note": "Поджатый хвост и уши назад — сигналы неуверенности и страха." },
+        { "id": "dog_belly",        "features": ["showing_belly"],                             "interpretations": { "submission": 0.6, "affection": 0.7, "joy": 0.3 },     "note": "Открытый живот — знак доверия и мирного настроя (не всегда просьба погладить!)." },
+        { "id": "dog_aggressive",   "features": ["tail_stiff_high", "body_stiff", "growling"], "interpretations": { "aggression": 0.9, "alertness": 0.5 },                "note": "Застывшая поза, высокий жёсткий хвост и рычание — явная угроза." },
+        { "id": "dog_defensive",    "features": ["growling", "ears_back"],                     "interpretations": { "aggression": 0.55, "fear": 0.45 },                    "note": "Рычание с прижатыми ушами часто защитное: животное напугано." },
+        { "id": "dog_calming",      "features": ["licking", "avoiding_eye"],                   "interpretations": { "anxiety": 0.6, "submission": 0.4 },                   "note": "Облизывание и отвод взгляда — «сигналы примирения» при дискомфорте." },
+        { "id": "dog_whine",        "features": ["whining"],                                   "interpretations": { "discomfort": 0.5, "anxiety": 0.5, "attention_seek": 0.4 }, "note": "Скулим может означать боль, тревогу или желание внимания — смотрите на контекст." },
+        { "id": "dog_alert",        "features": ["ears_forward", "body_stiff"],                "interpretations": { "alertness": 0.8, "anxiety": 0.2 },                    "note": "Уши вперёд и застывшее тело — собака сфокусирована на стимуле." },
+        { "id": "dog_excited",      "features": ["jumping", "tail_wagging"],                   "interpretations": { "joy": 0.6, "play": 0.6, "attention_seek": 0.3 },      "note": "Прыжки с виляющим хвостом — возбуждённая радость." }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "Кошка",
+      "emoji": "🐈",
+      "interpretations": {
+        "contentment": { "label": "Удовлетворение, спокойствие", "base": 0.5 },
+        "affection":   { "label": "Привязанность, доверие", "base": 0.5 },
+        "friendliness":{ "label": "Дружелюбие, заинтересованность", "base": 0.5 },
+        "play":        { "label": "Игровое настроение", "base": 0.5 },
+        "fear":        { "label": "Страх", "base": 0.5 },
+        "aggression":  { "label": "Агрессия, раздражение", "base": 0.5 },
+        "stress":      { "label": "Стресс, дискомфорт", "base": 0.5 },
+        "pain":        { "label": "Возможная боль", "base": 0.5 },
+        "irritation":  { "label": "Раздражение", "base": 0.5 },
+        "attention":   { "label": "Просит внимания или еды", "base": 0.5 },
+        "marking":     { "label": "Маркировка, метка", "base": 0.5 },
+        "curiosity":   { "label": "Любопытство", "base": 0.5 }
+      },
+      "features": [
+        { "id": "purring",        "label": "Мурчит",                          "synonyms": ["мурчит", "мурлычет"] },
+        { "id": "tail_up",        "label": "Хвост трубой вверх",              "synonyms": ["хвост вверх", "трубой"] },
+        { "id": "tail_puffed",    "label": "Хвост дыбом, шерсть встала",      "synonyms": ["дыбом", "пушистый хвост"] },
+        { "id": "tail_twitching", "label": "Кончик хвоста подёргивается",     "synonyms": ["хвост дёргается", "подёргивается"] },
+        { "id": "ears_flat",      "label": "Уши прижаты («самолётик»)",       "synonyms": ["уши прижаты", "самолётик"] },
+        { "id": "slow_blink",     "label": "Медленно щурится, подмигивает",   "synonyms": ["щурится", "подмигивает"] },
+        { "id": "kneading",       "label": "«Месит» лапами",                  "synonyms": ["месит", "мешочек"] },
+        { "id": "hissing",        "label": "Шипит",                           "synonyms": ["шипит"] },
+        { "id": "hiding",         "label": "Прячется",                        "synonyms": ["прячется", "спряталась"] },
+        { "id": "rubbing",        "label": "Трётся о ноги, предметы",         "synonyms": ["трётся", "трется"] },
+        { "id": "crouched",       "label": "Прижимается к земле",             "synonyms": ["прижалась", "сжалась"] },
+        { "id": "loud_meow",      "label": "Громко, настойчиво мяукает",      "synonyms": ["мяукает", "орёт", "кричит"] },
+        { "id": "ears_forward",   "label": "Уши направлены вперёд",           "synonyms": ["уши вперёд"] },
+        { "id": "pupils_dilated", "label": "Расширенные зрачки",              "synonyms": ["зрачки", "большие глаза"] }
+      ],
+      "signals": [
+        { "id": "cat_happy_purr",   "features": ["purring", "kneading"],                          "interpretations": { "contentment": 0.85, "affection": 0.4 },              "note": "Мурчание с «мешочком» — типичное выражение уюта и доверия." },
+        { "id": "cat_purr_pain",    "features": ["purring", "crouched"],                          "interpretations": { "pain": 0.6, "stress": 0.5, "contentment": 0.2 },     "note": "Мурчание на сжатом теле бывает самоуспокоением при боли — настораживающий знак." },
+        { "id": "cat_friendly",     "features": ["tail_up", "rubbing"],                           "interpretations": { "friendliness": 0.8, "marking": 0.5, "affection": 0.4 }, "note": "Хвост трубой и трение — приветствие и метка запаха." },
+        { "id": "cat_trust",        "features": ["slow_blink"],                                   "interpretations": { "affection": 0.8, "contentment": 0.4 },               "note": "Медленное моргание — «воздушный поцелуй», знак доверия." },
+        { "id": "cat_scared",       "features": ["tail_puffed", "ears_flat", "hissing"],          "interpretations": { "fear": 0.85, "aggression": 0.5 },                    "note": "Дыбом шерсть, прижатые уши и шипение — испуг, готовность к защите." },
+        { "id": "cat_aggressive",   "features": ["hissing", "ears_flat"],                         "interpretations": { "aggression": 0.75, "fear": 0.5 },                    "note": "Шипение с «самолётиком» — предупреждение «не подходи»." },
+        { "id": "cat_irritated",    "features": ["tail_twitching"],                               "interpretations": { "irritation": 0.7, "attention": 0.25 },               "note": "Подёргивающийся кончик хвоста — нарастающее раздражение." },
+        { "id": "cat_stressed",     "features": ["hiding", "crouched"],                           "interpretations": { "fear": 0.6, "stress": 0.7 },                         "note": "Прячется и прижимается — кошке тревожно или плохо." },
+        { "id": "cat_demanding",    "features": ["loud_meow", "rubbing"],                         "interpretations": { "attention": 0.7, "friendliness": 0.3 },              "note": "Настойчивое мяуканье с трением — просьба о внимании, часто о еде." },
+        { "id": "cat_hunting",      "features": ["ears_forward", "pupils_dilated", "crouched"],   "interpretations": { "curiosity": 0.6, "play": 0.4, "stress": 0.2 },       "note": "Зрачки расширены, тело низко — охотничья фокусировка." },
+        { "id": "cat_curious",      "features": ["ears_forward", "tail_up"],                      "interpretations": { "curiosity": 0.6, "friendliness": 0.5 },              "note": "Поднятый хвост и уши вперёд — мирный интерес." }
+      ]
+    },
+    {
+      "id": "bird",
+      "name": "Птица (попугай)",
+      "emoji": "🦜",
+      "interpretations": {
+        "contentment": { "label": "Довольство, комфорт", "base": 0.5 },
+        "relaxation":  { "label": "Расслабление", "base": 0.5 },
+        "play":        { "label": "Игровое настроение", "base": 0.5 },
+        "illness":     { "label": "Возможная болезнь", "base": 0.5 },
+        "attention":   { "label": "Просит внимания", "base": 0.5 },
+        "boredom":     { "label": "Скука", "base": 0.5 },
+        "stress":      { "label": "Стресс", "base": 0.5 },
+        "territorial": { "label": "Защита территории", "base": 0.5 },
+        "cold":        { "label": "Замёрз", "base": 0.5 },
+        "affection":   { "label": "Привязанность, доверие", "base": 0.5 }
+      },
+      "features": [
+        { "id": "singing",          "label": "Поют, чирикают",                "synonyms": ["поют", "чирикает", "напевает"] },
+        { "id": "feathers_fluffed", "label": "Пушат перья",                   "synonyms": ["пушится", "пушистая"] },
+        { "id": "wings_drooped",    "label": "Опущены крылья",                "synonyms": ["крылья висят", "опущены крылья"] },
+        { "id": "beak_grinding",    "label": "Пощёлкивает клювом",            "synonyms": ["клюв", "щёлкает клювом"] },
+        { "id": "upside_down",      "label": "Висят вниз головой",            "synonyms": ["вниз головой", "висит"] },
+        { "id": "screaming",        "label": "Громко кричат",                 "synonyms": ["кричит", "орёт", "вопит"] },
+        { "id": "plucking",         "label": "Выклёвывают перья",             "synonyms": ["выдёргивает перья", "клюёт себя"] },
+        { "id": "head_bobbing",     "label": "Качают головой",                "synonyms": ["качает головой"] },
+        { "id": "regurgitating",    "label": "Регургитация (выкармливание)",  "synonyms": ["рыгает", "кормит"] }
+      ],
+      "signals": [
+        { "id": "bird_song",      "features": ["singing"],                              "interpretations": { "contentment": 0.8, "territorial": 0.3 },           "note": "Пение обычно — хорошее самочувствие, иногда заявка на территорию." },
+        { "id": "bird_grind",     "features": ["beak_grinding"],                        "interpretations": { "relaxation": 0.8, "contentment": 0.5 },            "note": "Пощёлкивание клювом перед сном — признак расслабления." },
+        { "id": "bird_sick",      "features": ["feathers_fluffed", "wings_drooped"],    "interpretations": { "illness": 0.75, "cold": 0.4, "stress": 0.3 },      "note": "Пушёные перья и опущенные крылья — тревожный сигнал, стоит показать ветеринару." },
+        { "id": "bird_cold",      "features": ["feathers_fluffed"],                     "interpretations": { "cold": 0.55, "illness": 0.3, "relaxation": 0.3 },    "note": "Одиночное пушение бывает просто согреванием или дремотой." },
+        { "id": "bird_play",      "features": ["upside_down", "head_bobbing"],          "interpretations": { "play": 0.75, "contentment": 0.4 },                 "note": "Акробатика и покачивание головой — игровое настроение." },
+        { "id": "bird_scream",    "features": ["screaming"],                            "interpretations": { "attention": 0.5, "boredom": 0.5, "stress": 0.3 },  "note": "Крики — запрос внимания, скука или стресс; иногда норма общения." },
+        { "id": "bird_pluck",     "features": ["plucking"],                             "interpretations": { "stress": 0.7, "boredom": 0.55, "illness": 0.3 },   "note": "Самовыклёвывание — чаще всего стресс или скука, требует внимания." },
+        { "id": "bird_feed",      "features": ["regurgitating", "head_bobbing"],        "interpretations": { "affection": 0.7, "contentment": 0.3 },             "note": "Попытка выкормить — высший знак доверия у попугаев." }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "name": "Кролик",
+      "emoji": "🐇",
+      "interpretations": {
+        "joy":         { "label": "Радость", "base": 0.5 },
+        "contentment": { "label": "Довольство", "base": 0.5 },
+        "relaxation":  { "label": "Расслабление", "base": 0.5 },
+        "alarm":       { "label": "Тревога, сигнал опасности", "base": 0.5 },
+        "fear":        { "label": "Страх", "base": 0.5 },
+        "curiosity":   { "label": "Любопытство", "base": 0.5 },
+        "alertness":   { "label": "Настороженность", "base": 0.5 },
+        "affection":   { "label": "Привязанность", "base": 0.5 },
+        "irritation":  { "label": "Раздражение", "base": 0.5 }
+      },
+      "features": [
+        { "id": "binkying",     "label": "Бинкинг — прыжки с подбрасыванием", "synonyms": ["бинкинг", "прыгает вверх", "скачет"] },
+        { "id": "tooth_purr",   "label": "Трёт зубами, потирает уши",          "synonyms": ["поскрипывает зубами", "мурчит"] },
+        { "id": "thumping",     "label": "Стучит задней лапой",                "synonyms": ["стучит", "барабанит"] },
+        { "id": "ears_back",    "label": "Уши прижаты назад",                  "synonyms": ["уши назад", "прижатые уши"] },
+        { "id": "freezing",     "label": "Замирает на месте",                  "synonyms": ["замер", "застыл"] },
+        { "id": "nose_fast",    "label": "Быстро вращает носом",               "synonyms": ["нос", "нюхает"] },
+        { "id": "flopping",     "label": "Резко падает на бок",                "synonyms": ["падает на бок", "растянулся"] },
+        { "id": "chin_rubbing", "label": "Трёт подбородком о предметы",        "synonyms": ["трёт подбородком", "мечет"] },
+        { "id": "grunting",     "label": "Ворчит, фыркает",                    "synonyms": ["ворчит", "фыркает"] },
+        { "id": "circles",      "label": "Бегает кругами вокруг ног",          "synonyms": ["круги", "бегает кругом"] },
+        { "id": "ears_forward", "label": "Уши направлены вперёд",              "synonyms": ["уши вперёд", "уши стоят"] }
+      ],
+      "signals": [
+        { "id": "rab_binky",    "features": ["binkying"],                          "interpretations": { "joy": 0.9 },                                     "note": "Бинкинг — верх радости у кролика." },
+        { "id": "rab_purr",     "features": ["tooth_purr"],                        "interpretations": { "contentment": 0.8, "affection": 0.4 },         "note": "Потирание зубами — кошачье «мурчание» кролика." },
+        { "id": "rab_flop",     "features": ["flopping"],                          "interpretations": { "relaxation": 0.8, "contentment": 0.5 },        "note": "Резкий «завал» на бок — полное доверие к месту." },
+        { "id": "rab_alarm",    "features": ["thumping"],                          "interpretations": { "alarm": 0.8, "fear": 0.5 },                      "note": "Стучок лапой — сигнал опасности для сородичей (и для вас)." },
+        { "id": "rab_fear",     "features": ["ears_back", "freezing"],             "interpretations": { "fear": 0.7, "alertness": 0.4 },                 "note": "Прижатые уши и оцепенение — испуг." },
+        { "id": "rab_curious",  "features": ["nose_fast", "ears_forward"],         "interpretations": { "curiosity": 0.6, "alertness": 0.5 },           "note": "Быстрое вращение носом — изучение обстановки." },
+        { "id": "rab_mark",     "features": ["chin_rubbing"],                      "interpretations": { "affection": 0.5 },                               "note": "Трение подбородком — метка: «это моё». Интерпретация приблизительная, вес невысокий." },
+        { "id": "rab_irritated", "features": ["grunting", "ears_back"],            "interpretations": { "irritation": 0.7, "fear": 0.3 },               "note": "Ворчание с ушами назад — «оставь меня в покое»." },
+        { "id": "rab_court",    "features": ["circles"],                           "interpretations": { "affection": 0.4, "joy": 0.3 },                   "note": "Круги вокруг ног — социальное/сверхвозбуждённое поведение." }
+      ]
+    }
+  ]
+}
